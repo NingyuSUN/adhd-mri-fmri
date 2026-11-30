@@ -29,8 +29,8 @@
   </g>
   <g>
     <text x="336" y="35" font-size="11" fill="#7A8086" font-weight="700" letter-spacing="1.2">MEDICAL IMAGING  /  CONFOUND-AWARE EVALUATION</text>
-    <text x="335" y="71" font-size="26" fill="#03522D" font-weight="700">Test imaging models against confounds at unseen sites</text>
-    <text x="336" y="99" font-size="14" fill="#575757">Hold out subjects and whole sites, then compare each imaging model with a matched non-imaging baseline.</text>
+    <text x="336" y="71" font-size="24" fill="#03522D" font-weight="700" letter-spacing="-0.85">Motion &amp; demographic confounds beat MRI/fMRI on unseen sites</text>
+    <text x="336" y="99" font-size="14" fill="#575757">Strict leave-one-site-out ADHD-200 benchmark: confound-only 0.686 AUC vs frozen BrainLM 0.512.</text>
   </g>
   <g aria-label="ADHD-200 MRI + fMRI + QC → Subject-Level Mixed-Site CV → Strict Nested Leave-One-Site-Out → Prespecified Fusion Statistics">
     <path d="M893 149 H1021" fill="none" stroke="#212427" stroke-width="1.5" marker-end="url(#arrow)"/>
@@ -77,8 +77,8 @@
     </g>
     <g>
       <text x="920" y="298" font-size="38" fill="#197A56" font-weight="700">66 / 66</text>
-      <text x="920" y="326" font-size="15" fill="#212427" font-weight="700">Fusion replay units matched</text>
-      <text x="920" y="346" font-size="13" fill="#575757">Separate analysis · feature level</text>
+      <text x="920" y="326" font-size="15" fill="#212427" font-weight="700">Fusion replay units</text>
+      <text x="920" y="346" font-size="13" fill="#575757">Feature-level predictions matched</text>
     </g>
   </g>
   <rect x="1" y="1" width="1198" height="388" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>

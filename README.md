@@ -1,12 +1,12 @@
 <h1 align="center">
   <img src="docs/assets/hero-overview.svg" width="100%"
-       alt="ADHD-200 MRI/fMRI — confound-aware benchmark with subject-level cross-validation, nested leave-one-site-out testing and prespecified statistics" />
+       alt="On held-out ADHD-200 sites, age, sex and motion/QC scored 0.686 AUC and frozen BrainLM scored 0.512. A separate fusion replay matched all 66 units." />
 </h1>
 
 <p align="center">
   <a href="https://github.com/NingyuSUN/adhd-mri-fmri/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/NingyuSUN/adhd-mri-fmri/ci.yml?branch=main&amp;label=CI&amp;labelColor=03522D&amp;style=flat-square" alt="Repository checks" /></a>
   <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Python-3.10%20%7C%203.12-197A56?labelColor=03522D&amp;style=flat-square" alt="Python 3.10 and 3.12" /></a>
-  <a href="docs/paper/FRESH_REPRODUCTION_STATUS.md"><img src="https://img.shields.io/badge/fusion%20replay%202026--09--14-66%2F66%20units-03522D?labelColor=03522D&amp;style=flat-square" alt="Fusion replay accepted 2026-09-14: 66 of 66 units matched" /></a>
+  <a href="docs/paper/FRESH_REPRODUCTION_STATUS.md"><img src="https://img.shields.io/badge/fusion%20replay-66%2F66%20units-03522D?labelColor=03522D&amp;style=flat-square" alt="Fusion replay matched 66 of 66 units" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-197A56?labelColor=03522D&amp;style=flat-square" alt="MIT license" /></a>
 </p>
 
