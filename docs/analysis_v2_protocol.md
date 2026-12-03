@@ -211,7 +211,9 @@ exhaustive** (revised per review — the earlier draft's "bounded null" and
 | **B1 — bounded null (confirm)** | −0.02 ≤ L and U ≤ +0.02 | "Adding structural MRI to the confound + functional pipeline does not produce a methodologically meaningful AUC increment: the paired Δ is equivalent to zero to within ±0.02 AUC." (Applies even if the whole interval is slightly above 0 but ≤ 0.02 — that is still no meaningful increment.) |
 | **B2 — meaningful increment (not expected)** | L > 0 **and** U > +0.02 | "A methodologically meaningful positive increment cannot be ruled out and the estimate is positive." Re-examine for leakage / confound imbalance before any positive claim; do not report as a biomarker without external replication. |
 | **B3 — meaningful decrement (not expected)** | U < −0.02 | "Adding imaging meaningfully lowered AUC." Investigate (overfitting of the added modality, α-selection instability). |
-| **B4 — inconclusive / underpowered** | interval straddles a margin (L < −0.02 ≤ U ≤ +0.02, or −0.02 ≤ L ≤ +0.02 < U, or L < −0.02 and U > +0.02) | "The data cannot establish equivalence: the 90% interval [L, U] extends beyond ±0.02. The point estimate is [value]. We cannot exclude an effect up to \|bound\| AUC in the direction(s) the interval crosses." State the exact bound(s). |
+| **B4 — inconclusive / underpowered** | interval straddles a margin without satisfying B2 (L < −0.02 ≤ U ≤ +0.02, or −0.02 ≤ L ≤ 0 and U > +0.02, or L < −0.02 and U > +0.02) | "The data cannot establish equivalence: the 90% interval [L, U] extends beyond ±0.02. The point estimate is [value]. We cannot exclude an effect up to \|bound\| AUC in the direction(s) the interval crosses." State the exact bound(s). |
+
+> **Audit clarification on B2/B3/B4 boundaries.** In the original frozen table text, B4's second clause was written `−0.02 ≤ L ≤ +0.02 < U`, which overlapped B2 on `0 < L ≤ +0.02 < U`; the frozen implementation (`reproduction/legacy/analyze_v2_stats.py:branch`) evaluates B1, B2 (`L > 0 and U > +0.02`), B3 (`U < −0.02`), then B4 (`else`), matching the disjoint condition `−0.02 ≤ L ≤ 0 and U > +0.02` shown above. Note also that B2 (`L > 0 and U > +0.02`) is intentionally more conservative as a falsification trigger than B3 (`U < −0.02`), so strictly negative margin-straddling intervals (`L < −0.02 ≤ U < 0`) route to B4 whereas strictly positive margin-straddling intervals (`0 < L ≤ +0.02 < U`) route to B2; see `docs/analysis_v2_deviations.md` and `reproduction/statistics_audit.py:interval_evidence`.
 
 The **primary claim** is confirmed only if branch **B1 holds in both framework
 5A and framework 5B** for the `primary` cohort. If 5A gives B1 but 5B gives B4
@@ -290,8 +292,9 @@ Full review: `coordination/gemini/v2protocol_review_20260910/REVIEW.md`.
 
 ## 14. Falsification conditions
 
-- Any pre-registered contrast Δ 90% interval that lies entirely above +0.02
-  (branch B2) in the `primary` cohort under either framework → the "no
+- Any pre-registered contrast Δ 90% interval that triggers branch B2 (`L > 0`
+  and `U > +0.02`, including intervals lying entirely above `+0.02`) in the
+  `primary` cohort under either framework → the "no
   incremental value" conclusion is falsified for that contrast; report the
   positive finding and audit for leakage before interpreting.
 - `full_covariates_lr` failing to exceed 0.60 AUC in framework 5A `primary` →
