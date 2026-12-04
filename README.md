@@ -1,30 +1,23 @@
 <h1 align="center">
   <img src="docs/assets/hero-overview.svg" width="100%"
-       alt="On held-out ADHD-200 sites, age, sex and motion/QC scored 0.686 AUC and frozen BrainLM scored 0.512. A separate fusion replay matched all 66 units." />
+       alt="On held-out ADHD-200 sites, age, sex, and motion/QC scored 0.686 ROC-AUC while frozen BrainLM scored 0.512. A separate feature-level fusion replay matched all 66 evaluation units." />
 </h1>
 
 <p align="center">
   <a href="https://github.com/NingyuSUN/adhd-mri-fmri/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/NingyuSUN/adhd-mri-fmri/ci.yml?branch=main&amp;label=CI&amp;labelColor=03522D&amp;style=flat-square" alt="Repository checks" /></a>
   <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/Python-3.10%20%7C%203.12-197A56?labelColor=03522D&amp;style=flat-square" alt="Python 3.10 and 3.12" /></a>
   <a href="docs/paper/FRESH_REPRODUCTION_STATUS.md"><img src="https://img.shields.io/badge/fusion%20replay-66%2F66%20units-03522D?labelColor=03522D&amp;style=flat-square" alt="Fusion replay matched 66 of 66 units" /></a>
+  <a href="results/tables_figures_20260914/PACKAGE_MANIFEST.json"><img src="https://img.shields.io/badge/artifacts-SHA--256%20verified-197A56?labelColor=03522D&amp;style=flat-square" alt="SHA-256 artifact manifest" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-197A56?labelColor=03522D&amp;style=flat-square" alt="MIT license" /></a>
 </p>
 
-> **Do structural MRI and resting-state fMRI add predictive information beyond demographics and motion, and does that information transfer to unseen sites?**
+<p align="center"><a href="docs/PROJECT_EVIDENCE.md"><strong>Project Evidence</strong></a> · <a href="docs/RESULTS.md">Model-by-Model Results</a> · <a href="docs/paper/STATISTICAL_INTERPRETATION.md">Fusion Audit</a> · <a href="results/tables_figures_20260914/index.html">14-Table &amp; 9-Figure Package</a></p>
 
-A confound-aware ADHD-200 benchmark: its controlled comparisons score structural-MRI and resting-state-fMRI models against
-matched non-imaging baselines (age, sex, site and motion/QC as applicable) under subject-level cross-validation and
-leave-one-site-out (LOSO) testing, with a prespecified statistical protocol for the later fusion analysis and CI checks on
-the published tables.
-The result is a documented negative finding: on the 409-subject fMRI benchmark **the age + sex + motion/QC baseline scored
-above every imaging feature set under both mixed-site CV and LOSO**, and the tested imaging models did not establish
-stable confound-independent generalization across sites.
-
-Independently developed by Ningyu Sun · **[Project evidence: ownership, methods, results and reproducibility](docs/PROJECT_EVIDENCE.md)**
+**ADHD-200 MRI / fMRI** is a confound-aware neuroimaging benchmark testing whether structural MRI (`ROI-CNN`, pretrained `Swin-T`), resting-state fMRI (connectivity, spectral, `1D-CNN`, temporal Transformer, frozen `BrainLM`), or multimodal fusion add generalizable signal beyond matched demographic and motion/QC baselines. Under both subject-level cross-validation and strict leave-one-site-out (LOSO) evaluation, **age + sex + motion/QC (`0.686` LOSO AUC) outperformed every tested imaging representation (`0.512` for frozen `BrainLM`)**, establishing a rigorously audited negative result.
 
 ## Main findings
 
-Selected fMRI results on the 409-subject benchmark:
+Selected resting-state fMRI results on the 409-subject benchmark:
 
 | Evaluation | Features | ROC-AUC |
 |---|---|---:|
@@ -33,88 +26,74 @@ Selected fMRI results on the 409-subject benchmark:
 | Nested leave-one-site-out | Age + sex + motion/QC | 0.686 |
 | Nested leave-one-site-out | Frozen BrainLM | 0.512 |
 
-In this table, mixed-site CV is five repeats of four subject-level folds and ± is the fold standard deviation, not a
-confidence interval; LOSO is the macro average over evaluable held-out sites. The two protocols answer different
-questions — [how to read these numbers](docs/LIMITATIONS.md#reading-the-headline-numbers).
+Mixed-site CV runs five repeats of four subject-level folds (`±` is fold SD, not a confidence interval); LOSO is the macro average across evaluable held-out sites ([how to read these numbers](docs/LIMITATIONS.md#reading-the-headline-numbers)). Across the complementary study branches:
 
-Results from the other branches, each on its own cohort:
+- **Structural MRI:** Under strict LOSO, the matched age + sex baseline scored above both pretrained `Swin-T` and the `ROI-guided CNN` ([results](docs/RESULTS.md)).
+- **Prespecified 3-cohort fusion (`350`, `302`, and `375` subjects):** Adding structural MRI to confound + functional features shifted primary mixed-site CV AUC by **`−0.011`** (Nadeau–Bengio corrected 90% CI `−0.040` to `+0.017`; `±0.02` equivalence unestablished) and flipped pair-weighted LOSO sign across cohorts (`+0.028`, `−0.086`, `−0.043`; [statistical interpretation](docs/paper/STATISTICAL_INTERPRETATION.md)).
+- **Deterministic feature-level replay (`66/66` units):** Refitting the fusion pipeline from frozen derivatives matched original predictions across all `45` CV folds and `21` LOSO site units (`17` model outputs per unit; max difference `0.0`; [replay record](docs/paper/FRESH_REPRODUCTION_STATUS.md)).
 
-- **Structural MRI.** Structural models also failed to show a reliable advantage over confounds: under strict LOSO the
-  age + sex baseline scored above pretrained Swin-T and the ROI-guided CNN. [Results](docs/RESULTS.md)
-- **Prespecified fusion analysis** (three overlapping QC cohorts of 350, 302 and 375 subjects). In the primary cohort,
-  adding structural MRI to the confound-plus-functional model changed mixed-site CV AUC by −0.011 (corrected 90% interval
-  −0.040 to +0.017); equivalence within ±0.02 was not established. The pair-weighted LOSO estimate changed sign across the
-  cohorts (+0.028, −0.086, −0.043). [Statistical interpretation](docs/paper/STATISTICAL_INTERPRETATION.md)
-- **Feature-level replay.** Refitting that fusion analysis from frozen derivatives with the same training code reproduced
-  the original predictions in all 66 evaluation units (45 CV folds, 21 held-out-site units; 17 model outputs each; maximum
-  difference 0.0). It is a recorded acceptance, not a CI job, and does not cover raw-MRI preprocessing. [Replay record](docs/paper/FRESH_REPRODUCTION_STATUS.md)
+<details>
+<summary>View leave-one-site-out forest plot across cohorts and held-out sites</summary>
+
+![Leave-one-site-out fusion and confound-baseline forest plot across held-out ADHD-200 sites](figures/v2_F1_loso_forest.png)
+
+</details>
 
 <a name="five-minute-review"></a>
 
 ## 30-Second Quickstart
 
-Python 3.10 or later, standard library only. No ADHD-200 data, no model training.
+Runs on Python 3.10+ using the standard library only—no ADHD-200 raw downloads or GPU required:
 
 ```bash
 git clone https://github.com/NingyuSUN/adhd-mri-fmri.git && cd adhd-mri-fmri
 python tools/quickstart.py --output-dir artifacts/quickstart
+python tools/quickstart.py --check
 python tools/validate_public_artifacts.py
 ```
 
-Open `artifacts/quickstart/summary.md` for the generated report. It summarizes the later fusion analysis (primary QC cohort),
-not the headline table above; the [table and figure index](results/tables_figures_20260914/index.html) lists the full package.
-CI runs both tools on Python 3.10 and 3.12, and the unit tests on 3.12 (`python -m pytest reproduction/tests -q` after installing `reproduction/requirements-statistics.lock`).
+Expected stdout verification (`artifacts/quickstart/summary.md` renders the primary fusion QC cohort summary):
 
-## Evaluation Design
-
-The controlled comparisons span an ROI-guided CNN and pretrained Swin-T on structural MRI; connectivity, spectral, 1D-CNN,
-temporal-Transformer and frozen-BrainLM models on fMRI; and structural + functional late fusion.
-
-- **Subject is the split unit.** Slices and time windows from one participant never cross a train/test boundary. [Methods](docs/METHODS.md)
-- **Confounds are explicit baselines.** An imaging model is treated as evidence of signal only if it outperforms a
-  baseline built from the available non-imaging variables under the same evaluation. [Case study](docs/CASE_STUDY.md)
-- **Fitting stays inside the training fold.** Imputation, scaling, feature selection, residualization and hyperparameter
-  selection never use a held-out fold or site. [Reproducibility guide](docs/REPRODUCIBILITY.md)
-- **Robustness is probed.** Motion-restricted cohorts, frame scrubbing, training-fold residualization and within-site
-  validation did not reveal a reproducible image-derived gain. [Results](docs/RESULTS.md)
-- **Statistics are fixed before the confirmatory run.** A symmetric primary contrast, a Nadeau–Bengio corrected interval and
-  a ±0.02 AUC equivalence test were frozen internally before the run and first published together with the results and the deviation
-  log; a post hoc audit then corrected a reported site weight (NYU: 67.07% of case-control pairs, not about 40%). [Protocol](docs/analysis_v2_protocol.md)
-- **Public tables are checked in CI.** CI compares the headline table with `docs/RESULTS.md`, re-verifies the SHA-256 manifest
-  of the fusion analysis's package (14 tables, 9 publication figures) and runs the quickstart. [Engineering guide](docs/ENGINEERING.md)
-
-<details>
-<summary>View the full evaluation workflow</summary>
-
-```mermaid
-flowchart TD
-    A["ADHD-200 participants + QC"] --> B["Structural MRI volumes"]
-    A --> C["Resting-state fMRI time series"]
-    A --> D["Demographics + motion/QC baseline"]
-    B --> E["Subject-level mixed-site CV or held-out-site evaluation"]
-    C --> E
-    D --> E
-    E --> F["Training-fold transforms + model fitting"]
-    F --> G["Inner selection: classical / CNN / Transformer / BrainLM + fusion"]
-    G --> H["Held-out predictions"]
-    H --> I["Increment over confounds + site/QC sensitivity"]
+```text
+{"models": 7, "schema_version": "quickstart.v1", "status": "pass"}
+{"aggregate_tables": 14, "figure_pdf": 8, "figure_png": 9, "manifest_files": 64, "notebook_files": 0, "path_checked_files": 135, "status": "pass"}
 ```
 
-This summarizes several experiments; each uses its documented cohort and split.
+<details>
+<summary>Run the locked statistical &amp; headline-consistency pytest suite (Python 3.12)</summary>
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+python -m pip install -q -r reproduction/requirements-statistics.lock
+python -m pytest reproduction/tests -q
+```
+
+```text
+79 passed, 1 skipped
+```
+
+See [reproduction/README.md](reproduction/README.md) and [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) for feature-level replay instructions.
 
 </details>
 
-## Documentation & Artifacts
+## How Confound-Aware Evaluation Works
+
+| Stage | Protocol / Validator | Anti-Leakage &amp; Statistical Guarantee |
+|---|---|---|
+| **1. Subject &amp; Site Split Lock** | [`docs/METHODS.md`](docs/METHODS.md) · [`docs/DATA.md`](docs/DATA.md) | Participant is the atomic split unit—slices and fMRI windows never cross train/test folds or held-out ADHD-200 sites. |
+| **2. Matched Confound Floor** | [`docs/CASE_STUDY.md`](docs/CASE_STUDY.md) · [`docs/RESULTS.md`](docs/RESULTS.md) | Every neural/connectivity model is benchmarked directly against age, sex, site, and motion/QC under identical splits, scrubbing, and fold-internal residualization. |
+| **3. Prespecified Fusion Statistics** | [`docs/analysis_v2_protocol.md`](docs/analysis_v2_protocol.md) · [`docs/analysis_v2_deviations.md`](docs/analysis_v2_deviations.md) | Freezes symmetric primary contrasts, Nadeau–Bengio corrected intervals, and `±0.02` AUC equivalence tests prior to confirmatory evaluation (with post hoc NYU `67.07%` pair-weight audit). |
+| **4. CI Table &amp; Manifest Gate** | [`tools/validate_public_artifacts.py`](tools/validate_public_artifacts.py) · [`reproduction/tests/test_headline_numbers.py`](reproduction/tests/test_headline_numbers.py) | Verifies headline numbers against [`docs/RESULTS.md`](docs/RESULTS.md), checks SHA-256 hashes of `64` package files (`14` aggregate tables, `9` PNG / `8` PDF figures), and blocks subject-level columns. |
+
+## Documentation &amp; Artifacts
 
 | Resource | Entry point |
 |---|---|
-| Project evidence | [Ownership, methods, results and reproducibility](docs/PROJECT_EVIDENCE.md) · [Case study](docs/CASE_STUDY.md) |
-| Results | [Model-by-model results](docs/RESULTS.md) · [Final report](docs/FINAL_REPORT.md) · [Model card](docs/MODEL_CARD.md) |
-| Methods and data | [Methods](docs/METHODS.md) · [Data layout and terms](docs/DATA.md) · [Engineering guide](docs/ENGINEERING.md) |
-| Confirmatory statistics | [Protocol](docs/analysis_v2_protocol.md) · [Deviations](docs/analysis_v2_deviations.md) · [Results](docs/analysis_v2_results.md) · [Audit](docs/paper/STATISTICAL_INTERPRETATION.md) |
-| Reproduction | [Replay record](docs/paper/FRESH_REPRODUCTION_STATUS.md) · [Reproduction guide](reproduction/README.md) · [Table and figure package](results/tables_figures_20260914/index.html) |
-| Limitations | [Caveats behind the headline numbers and the reproducibility claims](docs/LIMITATIONS.md) |
-| Project record | [Status](docs/PROJECT_STATUS.md) · [Changelog](CHANGELOG.md) · [Full documentation index](docs/README.md) · [Citation](CITATION.cff) |
+| Evidence &amp; synthesis | [Project evidence](docs/PROJECT_EVIDENCE.md) · [Case study](docs/CASE_STUDY.md) · [Final report](docs/FINAL_REPORT.md) · [Model card](docs/MODEL_CARD.md) |
+| Results &amp; confirmatory audit | [Model-by-model results](docs/RESULTS.md) · [v2 protocol](docs/analysis_v2_protocol.md) · [v2 results](docs/analysis_v2_results.md) · [Deviations](docs/analysis_v2_deviations.md) · [Statistical audit](docs/paper/STATISTICAL_INTERPRETATION.md) |
+| Reproduction &amp; figure package | [66/66 replay status](docs/paper/FRESH_REPRODUCTION_STATUS.md) · [Reproduction guide](reproduction/README.md) · [Table &amp; figure index](results/tables_figures_20260914/index.html) · [Engineering guide](docs/ENGINEERING.md) |
+| Scope, status &amp; citation | [Methodological limitations](docs/LIMITATIONS.md) · [Project status](docs/PROJECT_STATUS.md) · [Changelog](CHANGELOG.md) · [Documentation index](docs/README.md) · [Citation](CITATION.cff) |
 
-Research use only: this is not an ADHD diagnostic system, and the negative finding applies to the tested data and
-methods ([limitations](docs/LIMITATIONS.md)). Code: MIT. ADHD-200 data remain subject to their original terms.
+## Scope &amp; License
+
+Research use only: this is not a clinical ADHD diagnostic system, and the negative finding applies to the tested datasets, preprocessing pipelines, and model families ([limitations](docs/LIMITATIONS.md)). Code: [MIT](LICENSE). ADHD-200 data remain subject to their original usage terms.

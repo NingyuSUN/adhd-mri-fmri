@@ -1,13 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, 'DejaVu Sans', Helvetica Neue, Arial, sans-serif">
   <title id="title">ADHD-200 MRI/fMRI — confound-aware evaluation pipeline and headline results</title>
-  <desc id="desc">On the 409-subject fMRI benchmark under nested leave-one-site-out evaluation, the age, sex and motion/QC baseline reached 0.686 macro ROC-AUC and frozen BrainLM features reached 0.512. A separate feature-level replay of the later structural and functional fusion analysis, which is the analysis with prespecified statistics, matched 66 of 66 evaluation units (45 cross-validation and 21 leave-one-site-out). The four steps are a method summary; each analysis uses its documented cohort and split.</desc>
+  <desc id="desc">On the 409-subject fMRI benchmark under nested leave-one-site-out evaluation, the age, sex and motion/QC baseline reached 0.686 macro ROC-AUC and frozen BrainLM features reached 0.512. A separate feature-level replay of the later structural and functional fusion analysis matched 66 of 66 evaluation units (45 cross-validation and 21 leave-one-site-out).</desc>
   <defs>
     <clipPath id="frame">
       <rect x="1" y="1" width="958" height="458" rx="12"/>
     </clipPath>
-    <marker id="arrow" viewBox="0 0 8 10" refX="7" refY="5" markerWidth="8" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M1 1 L7 5 L1 9" fill="none" stroke="#212427" stroke-width="1.5"/>
-    </marker>
   </defs>
   <rect x="1" y="1" width="958" height="458" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
   <g clip-path="url(#frame)">
@@ -18,74 +15,77 @@
       <path d="M232 40 C238 37 246 37 252 33 M244 17 C242 22 246 25 243 30 M259 21 C256 25 257 30 260 33 M251 46 L250 52"/>
       <path d="M220 60 q3.25 -7 6.5 0 t6.5 0 t6.5 0 t6.5 0 t6.5 0 t6.5 0 t6.5 0 t6.5 0" stroke="#29BA74"/>
     </g>
-    <text x="24" y="47" font-size="13" fill="#A8F0B8" letter-spacing="0.8" font-weight="700">NEUROIMAGING ML</text>
-    <text x="23" y="107" font-size="30" fill="#FFFFFF" font-weight="700">ADHD-200</text>
-    <text x="23" y="141" font-size="30" fill="#FFFFFF" font-weight="700">MRI / fMRI</text>
-    <text x="24" y="181" font-size="16" fill="#FFFFFF">Confound-Aware</text>
-    <text x="24" y="202" font-size="16" fill="#FFFFFF">Benchmark &amp;</text>
-    <text x="24" y="223" font-size="16" fill="#FFFFFF">Cross-Site Generalization</text>
+    <text x="24" y="47" font-size="13" fill="#A8F0B8" text-anchor="start" letter-spacing="0.8" font-weight="700">NEUROIMAGING ML</text>
+    <text x="23" y="107" font-size="30" fill="#FFFFFF" text-anchor="start" font-weight="700">ADHD-200</text>
+    <text x="23" y="141" font-size="30" fill="#FFFFFF" text-anchor="start" font-weight="700">MRI / fMRI</text>
+    <text x="24" y="181" font-size="16" fill="#FFFFFF" text-anchor="start">Confound-Aware</text>
+    <text x="24" y="202" font-size="16" fill="#FFFFFF" text-anchor="start">Benchmark &amp;</text>
+    <text x="24" y="223" font-size="16" fill="#FFFFFF" text-anchor="start">Cross-Site Generalization</text>
     <path d="M24 248 H231 M24 299 H231 M24 350 H231" fill="none" stroke="#29BA74" stroke-width="1"/>
-    <text x="24" y="280" font-size="15.5" fill="#FFFFFF" font-weight="600">Python / PyTorch</text>
-    <text x="24" y="331" font-size="15.5" fill="#FFFFFF" font-weight="600">Subject-level splits</text>
-    <text x="24" y="382" font-size="15.5" fill="#FFFFFF" font-weight="600">CI-validated artifacts</text>
-    <text x="24" y="439" font-size="14" fill="#A8F0B8" font-weight="600">Open source  ·  MIT code</text>
+    <text x="24" y="280" font-size="15.5" fill="#FFFFFF" text-anchor="start" font-weight="600">Python / PyTorch</text>
+    <text x="24" y="331" font-size="15.5" fill="#FFFFFF" text-anchor="start" font-weight="600">Subject-level splits</text>
+    <text x="24" y="382" font-size="15.5" fill="#FFFFFF" text-anchor="start" font-weight="600">CI-validated artifacts</text>
+    <text x="24" y="439" font-size="14" fill="#A8F0B8" text-anchor="start" font-weight="600">Open source  ·  MIT code</text>
   </g>
   <g>
-    <text x="285" y="32" font-size="13" fill="#575757" letter-spacing="1" font-weight="700">MEDICAL IMAGING  /  CONFOUND-AWARE EVALUATION</text>
-    <text x="285" y="70" font-size="27" fill="#03522D" font-weight="700">Motion &amp; demographic confounds</text>
-    <text x="285" y="101" font-size="27" fill="#03522D" font-weight="700">beat MRI/fMRI on unseen sites</text>
-    <text x="285" y="132" font-size="16" fill="#575757">Strict leave-one-site-out ADHD-200 benchmark:</text>
-    <text x="285" y="153" font-size="16" fill="#575757">confound-only 0.686 AUC vs frozen BrainLM 0.512.</text>
+    <text x="285" y="32" font-size="13" fill="#575757" text-anchor="start" letter-spacing="1" font-weight="700">MEDICAL IMAGING  /  CONFOUND-AWARE EVALUATION</text>
+    <text x="285" y="70" font-size="27" fill="#03522D" text-anchor="start" font-weight="700">Motion &amp; demographic confounds</text>
+    <text x="285" y="101" font-size="27" fill="#03522D" text-anchor="start" font-weight="700">beat MRI/fMRI on unseen sites</text>
+    <text x="285" y="132" font-size="16" fill="#575757" text-anchor="start">Strict leave-one-site-out ADHD-200 benchmark:</text>
+    <text x="285" y="153" font-size="16" fill="#575757" text-anchor="start">confound-only 0.686 AUC vs frozen BrainLM 0.512.</text>
   </g>
-  <g aria-label="ADHD-200 MRI + fMRI + QC → Subject-Level Mixed-Site CV → Strict Nested Leave-One-Site-Out → Prespecified Fusion Statistics">
-    <path d="M394 201 H490" fill="none" stroke="#212427" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <path d="M558 201 H654" fill="none" stroke="#212427" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <path d="M722 201 H818" fill="none" stroke="#212427" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <circle cx="852" cy="201" r="26" fill="none" stroke="#29BA74" stroke-dasharray="5,4"/>
-    <g text-anchor="middle">
+  <g aria-label="1. ADHD-200 MRI + fMRI + QC; 2. Subject-Level Mixed-Site CV; 3. Strict Nested Leave-One-Site-Out; 4. Prespecified Fusion Statistics">
+    <path d="M392 201 H492" fill="none" stroke="#212427" stroke-width="1.6"/>
+    <path d="M485 196 L492 201 L485 206" fill="none" stroke="#212427" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M556 201 H656" fill="none" stroke="#212427" stroke-width="1.6"/>
+    <path d="M649 196 L656 201 L649 206" fill="none" stroke="#212427" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M720 201 H814" fill="none" stroke="#212427" stroke-width="1.6"/>
+    <path d="M807 196 L814 201 L807 206" fill="none" stroke="#212427" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="852" cy="201" r="26" fill="none" stroke="#29BA74" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <g>
       <circle cx="360" cy="201" r="18" fill="#03522D"/>
-      <text x="360" y="207" font-size="17" fill="#FFFFFF" font-weight="700">1</text>
-      <text x="360" y="249" font-size="15.5" fill="#212427" font-weight="700">ADHD-200</text>
-      <text x="360" y="269" font-size="15.5" fill="#212427" font-weight="700">MRI + fMRI + QC</text>
+      <text x="360" y="207" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+      <text x="360" y="249" font-size="15" fill="#212427" text-anchor="middle" font-weight="700">ADHD-200</text>
+      <text x="360" y="269" font-size="15" fill="#212427" text-anchor="middle" font-weight="700">MRI + fMRI + QC</text>
     </g>
-    <g text-anchor="middle">
+    <g>
       <circle cx="524" cy="201" r="18" fill="#29BA74"/>
-      <text x="524" y="207" font-size="17" fill="#03522D" font-weight="700">2</text>
-      <text x="524" y="249" font-size="15.5" fill="#212427" font-weight="700">Subject-Level</text>
-      <text x="524" y="269" font-size="15.5" fill="#212427" font-weight="700">Mixed-Site CV</text>
+      <text x="524" y="207" font-size="17" fill="#03522D" text-anchor="middle" font-weight="700">2</text>
+      <text x="524" y="249" font-size="15" fill="#212427" text-anchor="middle" font-weight="700">Subject-Level</text>
+      <text x="524" y="269" font-size="15" fill="#212427" text-anchor="middle" font-weight="700">Mixed-Site CV</text>
     </g>
-    <g text-anchor="middle">
+    <g>
       <circle cx="688" cy="201" r="18" fill="#03522D"/>
-      <text x="688" y="207" font-size="17" fill="#FFFFFF" font-weight="700">3</text>
-      <text x="688" y="249" font-size="15.5" fill="#212427" font-weight="700">Strict Nested</text>
-      <text x="688" y="269" font-size="15.5" fill="#212427" font-weight="700">Leave-One-Site-Out</text>
+      <text x="688" y="207" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+      <text x="688" y="249" font-size="15" fill="#212427" text-anchor="middle" font-weight="700">Strict Nested</text>
+      <text x="688" y="269" font-size="15" fill="#212427" text-anchor="middle" font-weight="700">Leave-One-Site-Out</text>
     </g>
-    <g text-anchor="middle">
+    <g>
       <circle cx="852" cy="201" r="18" fill="#29BA74"/>
-      <text x="852" y="207" font-size="17" fill="#03522D" font-weight="700">4</text>
-      <text x="852" y="249" font-size="15.5" fill="#212427" font-weight="700">Prespecified</text>
-      <text x="852" y="269" font-size="15.5" fill="#212427" font-weight="700">Fusion Statistics</text>
+      <text x="852" y="207" font-size="17" fill="#03522D" text-anchor="middle" font-weight="700">4</text>
+      <text x="852" y="249" font-size="15" fill="#212427" text-anchor="middle" font-weight="700">Prespecified</text>
+      <text x="852" y="269" font-size="15" fill="#212427" text-anchor="middle" font-weight="700">Fusion Statistics</text>
     </g>
   </g>
   <g aria-label="Headline results">
-    <path d="M285 292 H932" stroke="#E2E8F0" fill="none"/>
+    <path d="M285 292 H930" stroke="#E2E8F0" fill="none"/>
     <rect x="285" y="292" width="231" height="146" rx="6" fill="#D7FDEA"/>
     <g>
-      <text x="299" y="349" font-size="40" fill="#03522D" font-weight="700">0.686</text>
-      <text x="299" y="379" font-size="15.5" fill="#212427" font-weight="700">Confound-only LOSO AUC</text>
-      <text x="299" y="405" font-size="13.5" fill="#575757">Age + sex + motion/QC · n = 409</text>
+      <text x="299" y="349" font-size="40" fill="#03522D" text-anchor="start" font-weight="700">0.686</text>
+      <text x="299" y="379" font-size="15.5" fill="#212427" text-anchor="start" font-weight="700">Confound-only LOSO AUC</text>
+      <text x="299" y="405" font-size="13.5" fill="#575757" text-anchor="start">Age + sex + motion/QC · n = 409</text>
     </g>
     <g>
-      <text x="537" y="349" font-size="40" fill="#197A56" font-weight="700">0.512</text>
-      <text x="537" y="379" font-size="15.5" fill="#212427" font-weight="700">Frozen BrainLM LOSO AUC</text>
-      <text x="537" y="405" font-size="13.5" fill="#575757">fMRI features ·</text>
-      <text x="537" y="424" font-size="13.5" fill="#575757">same held-out sites</text>
+      <text x="537" y="349" font-size="40" fill="#197A56" text-anchor="start" font-weight="700">0.512</text>
+      <text x="537" y="379" font-size="15.5" fill="#212427" text-anchor="start" font-weight="700">Frozen BrainLM LOSO AUC</text>
+      <text x="537" y="405" font-size="13.5" fill="#575757" text-anchor="start">fMRI features ·</text>
+      <text x="537" y="424" font-size="13.5" fill="#575757" text-anchor="start">same held-out sites</text>
     </g>
     <g>
-      <text x="772" y="349" font-size="40" fill="#197A56" font-weight="700">66 / 66</text>
-      <text x="772" y="379" font-size="15.5" fill="#212427" font-weight="700">Fusion replay units</text>
-      <text x="772" y="405" font-size="13.5" fill="#575757">Feature-level</text>
-      <text x="772" y="424" font-size="13.5" fill="#575757">predictions matched</text>
+      <text x="772" y="349" font-size="40" fill="#197A56" text-anchor="start" font-weight="700">66 / 66</text>
+      <text x="772" y="379" font-size="15.5" fill="#212427" text-anchor="start" font-weight="700">Fusion replay units</text>
+      <text x="772" y="405" font-size="13.5" fill="#575757" text-anchor="start">Feature-level</text>
+      <text x="772" y="424" font-size="13.5" fill="#575757" text-anchor="start">predictions matched</text>
     </g>
   </g>
   <rect x="1" y="1" width="958" height="458" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
